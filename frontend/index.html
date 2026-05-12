@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <title>AgriSense AI</title>
+    <link rel="stylesheet" href="/styles.css?v=verified-1" />
+  </head>
+  <body>
+    <main>
+      <section class="topbar">
+        <div class="brand">
+          <div class="brandMark">UP</div>
+          <div>
+            <h1>AgriSense AI</h1>
+          <p>Offline agriculture operating system using verified local datasets</p>
+          </div>
+        </div>
+        <div class="topActions">
+          <div class="status">
+            <span class="dot"></span>
+            <span id="mode">Checking local mode</span>
+          </div>
+          <button class="ghostButton" id="refreshButton">Refresh</button>
+        </div>
+      </section>
+
+      <section class="overview">
+        <div class="metric">
+          <span>Dataset status</span>
+          <strong id="coreStatus">checking</strong>
+        </div>
+        <div class="metric">
+          <span>Local services</span>
+          <strong id="serviceCount">0/4</strong>
+        </div>
+        <div class="metric">
+          <span>Inference</span>
+          <strong id="inference">checking</strong>
+        </div>
+        <div class="metric">
+          <span>Privacy</span>
+          <strong>Local only</strong>
+        </div>
+      </section>
+
+      <section class="locationBand">
+        <div>
+          <h2>Farm Context</h2>
+          <p>District and crop are selected here, but advisories appear only after real local data is loaded.</p>
+        </div>
+        <label>
+          District
+          <select id="district">
+            <option>Lucknow</option>
+            <option>Kanpur Nagar</option>
+            <option>Varanasi</option>
+            <option>Prayagraj</option>
+            <option>Gorakhpur</option>
+            <option>Meerut</option>
+            <option>Bareilly</option>
+            <option>Agra</option>
+            <option>Jhansi</option>
+            <option>Ayodhya</option>
+          </select>
+        </label>
+        <label>
+          Crop
+          <select id="crop">
+            <option>Wheat</option>
+            <option>Rice</option>
+            <option>Sugarcane</option>
+            <option>Potato</option>
+            <option>Mustard</option>
+            <option>Pulses</option>
+            <option>Mango</option>
+            <option>Tomato</option>
+          </select>
+        </label>
+        <label>
+          Season
+          <select id="season">
+            <option>Rabi</option>
+            <option>Kharif</option>
+            <option>Zaid</option>
+            <option>Orchard</option>
+          </select>
+        </label>
+      </section>
+
+      <nav class="tabs" aria-label="AgriSense views">
+        <button class="tab active" data-view="command">Command</button>
+        <button class="tab" data-view="assistant">Assistant</button>
+        <button class="tab" data-view="field">Field AI</button>
+        <button class="tab" data-view="systems">Systems</button>
+      </nav>
+
+      <section class="view active" id="command">
+        <div class="commandGrid">
+          <div class="panel wide">
+            <div class="panelHeader">
+              <div>
+                <h2>UP Farm Intelligence</h2>
+                <p id="contextLine">Local advisory loading</p>
+              </div>
+              <span class="pill">No fake data</span>
+            </div>
+            <div class="riskGrid">
+              <div class="riskCard">
+                <span>Disease risk</span>
+                <strong id="diseaseRisk">No data</strong>
+                <div class="bar"><i id="diseaseBar"></i></div>
+              </div>
+              <div class="riskCard">
+                <span>Water priority</span>
+                <strong id="waterRisk">No data</strong>
+                <div class="bar"><i id="waterBar"></i></div>
+              </div>
+              <div class="riskCard">
+                <span>Market action</span>
+                <strong id="marketRisk">No data</strong>
+                <div class="bar"><i id="marketBar"></i></div>
+              </div>
+            </div>
+            <div class="advisoryList">
+              <div id="weatherCard"></div>
+              <div id="soilCard"></div>
+              <div id="mandiCard"></div>
+              <div id="schemeCard"></div>
+            </div>
+          </div>
+
+          <div class="panel mapPanel">
+            <div class="panelHeader">
+              <h2>Local UP Map</h2>
+              <span class="pill">Data not loaded</span>
+            </div>
+            <div class="mapCanvas" aria-label="Offline Uttar Pradesh map preview">
+              <button class="mapPoint west">Meerut</button>
+              <button class="mapPoint central active">Lucknow</button>
+              <button class="mapPoint east">Varanasi</button>
+              <button class="mapPoint south">Jhansi</button>
+              <button class="mapPoint north">Bareilly</button>
+            </div>
+            <p class="smallText">Map layer placeholder. Add local Leaflet tiles, village boundaries, drone imagery, and field plots to show real map data.</p>
+          </div>
+
+          <div class="panel">
+            <h2>Crop Calendar</h2>
+            <div class="timeline" id="calendar"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Autonomous Agent Plan</h2>
+            <ol class="taskList" id="agentPlan"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="assistant">
+        <div class="workspace">
+          <div class="panel chat">
+            <div class="panelHeader">
+              <div>
+                <h2>Offline AI Assistant</h2>
+                <p>RAG-ready local farm advisor for crop, soil, disease, mandi, and schemes.</p>
+              </div>
+              <button id="sendButton" aria-label="Send message">Send</button>
+            </div>
+            <textarea id="message">Give me a Uttar Pradesh farm advisory for my selected district and crop.</textarea>
+            <div class="quickPrompts">
+              <button class="promptButton" data-prompt="Create a 7 day field action plan.">7 day plan</button>
+              <button class="promptButton" data-prompt="Diagnose likely disease risks and field checks.">Disease check</button>
+              <button class="promptButton" data-prompt="Explain irrigation and fertilizer decisions.">Input plan</button>
+            </div>
+            <div class="answer" id="answer">Ask about crops, soil, disease diagnosis, schemes, maps, or field plans.</div>
+          </div>
+
+          <div class="panel">
+            <h2>Knowledge Base</h2>
+            <div class="knowledgeStats">
+              <div><strong>0</strong><span>Verified files</span></div>
+              <div><strong>PDF</strong><span>Not loaded</span></div>
+              <div><strong>RAG</strong><span>Waiting</span></div>
+            </div>
+            <div class="dropZone">Drop crop manuals, soil guides, research papers, or scheme PDFs into local storage.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="field">
+        <div class="commandGrid">
+          <div class="panel wide">
+            <div class="panelHeader">
+              <div>
+                <h2>Offline Disease Detection Workflow</h2>
+                <p>For webcam, phone images, and drone scouting without internet.</p>
+              </div>
+              <span class="pill">Vision local</span>
+            </div>
+            <div class="workflow">
+              <div><strong>1</strong><span>Capture leaf, stem, fruit, and field photos.</span></div>
+              <div><strong>2</strong><span>Run ONNX or TensorRT disease model locally.</span></div>
+              <div><strong>3</strong><span>Compare with offline manuals and treatment guides.</span></div>
+              <div><strong>4</strong><span>Generate spray, isolation, irrigation, and follow-up plan.</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Speech AI</h2>
+            <div class="stackList">
+              <span>Whisper.cpp STT</span>
+              <span>Vosk multilingual STT</span>
+              <span>Piper local TTS</span>
+              <span>Hindi and English ready</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Edge Deployment</h2>
+            <div class="stackList">
+              <span>Raspberry Pi low memory mode</span>
+              <span>NVIDIA Jetson acceleration</span>
+              <span>Edge TPU TinyML slots</span>
+              <span>Offline intranet server</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="systems">
+        <div class="systemsGrid">
+          <div class="panel systems">
+            <h2>Local AI Runtime</h2>
+            <div class="capability" id="ollamaCapability">Ollama: Llama 3, Mistral, Gemma, Phi, DeepSeek</div>
+            <div class="capability">Embeddings: nomic, BGE, local vector search</div>
+            <div class="capability">Optimization: GGUF, ONNX, TensorRT, TorchScript</div>
+            <div class="capability">Inference: CPU, CUDA, Apple Silicon, Jetson</div>
+          </div>
+          <div class="panel systems">
+            <h2>Local Data Layer</h2>
+            <div class="capability">SQLite fallback active</div>
+            <div class="capability">PostgreSQL and MongoDB ready</div>
+            <div class="capability">ChromaDB and FAISS vector slots</div>
+            <div class="capability">Encrypted local document storage planned</div>
+          </div>
+          <div class="panel systems">
+            <h2>Offline Operations</h2>
+            <div class="capability">No telemetry</div>
+            <div class="capability">Air-gapped bundle scripts</div>
+            <div class="capability">Local maps and imagery folders</div>
+            <div class="capability">Internet sync optional only</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js?v=verified-1"></script>
+  </body>
+</html>

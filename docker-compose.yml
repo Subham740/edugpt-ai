@@ -1,0 +1,89 @@
+name: agrisense-ai
+
+services:
+  api:
+    build:
+      context: ./backend
+    env_file:
+      - .env
+    environment:
+      AGRISENSE_DATA_DIR: /data
+      OLLAMA_URL: http://ollama:11434
+      CHROMA_URL: http://chromadb:8000
+      POSTGRES_HOST: postgres
+      MONGO_URL: mongodb://mongodb:27017/agrisense
+    volumes:
+      - ./data:/data
+      - ./models:/models:ro
+    depends_on:
+      - ollama
+      - postgres
+      - mongodb
+      - chromadb
+    ports:
+      - "8080:8080"
+    networks:
+      - agrisense-local
+
+  web:
+    build:
+      context: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+    networks:
+      - agrisense-local
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ./models/ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - agrisense-local
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agrisense
+      POSTGRES_USER: agrisense
+      POSTGRES_PASSWORD: agrisense-local
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - agrisense-local
+
+  mongodb:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - agrisense-local
+
+  chromadb:
+    image: chromadb/chroma:latest
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma-data:/chroma/chroma
+    ports:
+      - "8000:8000"
+    networks:
+      - agrisense-local
+
+networks:
+  agrisense-local:
+    driver: bridge
+    internal: false
+
+volumes:
+  postgres-data:
+  mongo-data:
+  chroma-data:

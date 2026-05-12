@@ -1,0 +1,50 @@
+llm_models:
+  - name: llama3
+    ollama_tags:
+      - llama3.1:8b-instruct-q4_K_M
+      - llama3.2:3b
+    targets: [desktop, server, jetson]
+  - name: mistral
+    ollama_tags:
+      - mistral:7b-instruct-q4_K_M
+    targets: [desktop, server]
+  - name: gemma
+    ollama_tags:
+      - gemma2:2b
+      - gemma2:9b
+    targets: [laptop, desktop, edge]
+  - name: phi
+    ollama_tags:
+      - phi3:mini
+      - phi4-mini
+    targets: [raspberry-pi, laptop, edge]
+  - name: deepseek
+    ollama_tags:
+      - deepseek-r1:7b
+      - deepseek-coder:6.7b
+    targets: [desktop, server, research-lab]
+
+embedding_models:
+  - name: nomic-embed-text
+    provider: ollama
+    offline: true
+  - name: bge-small-en
+    provider: sentence-transformers
+    offline: true
+
+speech_models:
+  stt:
+    - whisper.cpp ggml-small
+    - vosk-small-en
+    - vosk-small-hi
+  tts:
+    - piper en_US-lessac-medium
+    - piper hi_IN-local
+
+vision_models:
+  disease_detection:
+    - yolo11n-agri.onnx
+    - mobilenetv3-crop-disease.tflite
+  edge:
+    - coral-edge-tpu-compiled.tflite
+    - jetson-tensorrt-plan
