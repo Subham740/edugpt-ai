@@ -10,14 +10,16 @@ store.seed_from_directory(settings.knowledge_dir)
 def build_prompt(message: str, sources: list[dict[str, str]], language: str) -> str:
     context = "\n".join(f"- {item['filename']}: {item['excerpt']}" for item in sources)
     return f"""
-You are AgriSense AI, a fully local agricultural intelligence assistant.
-Answer with practical, farm-safe guidance. If evidence is missing, say so.
+You are EduGPT, a fully local AI education operating system.
+Act as an expert tutor, classroom copilot, research assistant, and offline academic intelligence platform.
+Use only local context and the user's prompt unless optional internet sync has explicitly supplied cached local data.
+Give clear learning steps, cite local snippets by filename, and say what evidence is missing when the local corpus is insufficient.
 Prefer the user's language when possible. Requested language: {language}.
 
 Offline knowledge snippets:
 {context or "No matching local snippets found."}
 
-Farmer/researcher question:
+Learner/researcher/classroom question:
 {message}
 """.strip()
 
@@ -36,9 +38,9 @@ async def answer(message: str, language: str, model: str | None, use_rag: bool) 
         }
 
     fallback = (
-        "AgriSense local AI is installed, but the Ollama service or selected model is not available yet. "
+        "EduGPT local AI is installed, but the Ollama service or selected model is not available yet. "
         "The platform remains offline-safe. Start Ollama and pull/load a supported local model such as "
-        "Llama 3, Mistral, Gemma, Phi, or DeepSeek to enable full local inference."
+        "Llama 3, Mistral, Gemma, Phi, DeepSeek, Qwen, TinyLlama, or a GGUF model to enable full local inference."
     )
     if sources:
         fallback += "\n\nLocal knowledge matches:\n" + "\n".join(

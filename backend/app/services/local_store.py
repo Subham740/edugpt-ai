@@ -32,10 +32,63 @@ class LocalStore:
                 USING fts5(filename, content, content='documents', content_rowid='id')
                 """
             )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS students (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    level TEXT NOT NULL DEFAULT 'unknown',
+                    strengths TEXT NOT NULL DEFAULT '',
+                    weaknesses TEXT NOT NULL DEFAULT '',
+                    mastery_score REAL NOT NULL DEFAULT 0,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS memory_events (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    student_id INTEGER,
+                    event_type TEXT NOT NULL,
+                    subject TEXT NOT NULL DEFAULT '',
+                    summary TEXT NOT NULL,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY(student_id) REFERENCES students(id)
+                )
+                """
+            )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS agent_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    agent TEXT NOT NULL,
+                    task TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    detail TEXT NOT NULL DEFAULT '',
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
 
     def document_count(self) -> int:
         with self._connect() as db:
             row = db.execute("SELECT COUNT(*) AS total FROM documents").fetchone()
+            return int(row["total"])
+
+    def student_count(self) -> int:
+        with self._connect() as db:
+            row = db.execute("SELECT COUNT(*) AS total FROM students").fetchone()
+            return int(row["total"])
+
+    def memory_count(self) -> int:
+        with self._connect() as db:
+            row = db.execute("SELECT COUNT(*) AS total FROM memory_events").fetchone()
+            return int(row["total"])
+
+    def agent_log_count(self) -> int:
+        with self._connect() as db:
+            row = db.execute("SELECT COUNT(*) AS total FROM agent_logs").fetchone()
             return int(row["total"])
 
     def add_document(self, filename: str, content: str) -> int:
@@ -52,7 +105,12 @@ class LocalStore:
             return row_id
 
     def search(self, query: str, limit: int = 5) -> list[dict[str, str]]:
-        cleaned = " OR ".join(token for token in query.split() if len(token) > 2)
+        tokens = []
+        for token in query.split():
+            cleaned_token = "".join(character for character in token if character.isalnum())
+            if len(cleaned_token) > 2:
+                tokens.append(cleaned_token)
+        cleaned = " OR ".join(tokens)
         if not cleaned:
             return []
         with self._connect() as db:

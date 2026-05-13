@@ -13,13 +13,13 @@ docker pull mongo:7
 docker pull chromadb/chroma:latest
 
 docker save `
-  agrisense-ai-api `
-  agrisense-ai-web `
+  edugpt-api `
+  edugpt-web `
   ollama/ollama:latest `
   postgres:16-alpine `
   mongo:7 `
   chromadb/chroma:latest `
-  -o "$BundleDir\images\agrisense-images.tar"
+  -o "$BundleDir\images\edugpt-images.tar"
 
 Copy-Item -Recurse -Force .\models "$BundleDir\models"
 Copy-Item -Recurse -Force .\data "$BundleDir\data"

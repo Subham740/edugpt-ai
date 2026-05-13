@@ -1,514 +1,292 @@
 :root {
+  color: #e8edf4;
+  background: #05070b;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #172019;
-  background: #f2f5f8;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: #05070b; }
+#neuralBg { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .72; }
 
-body {
-  margin: 0;
-}
-
-main {
+.shell {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
-  padding: 24px;
-}
-
-.topbar,
-.brand,
-.topActions,
-.status,
-.panelHeader,
-.tabs,
-.quickPrompts {
-  display: flex;
-  align-items: center;
-}
-
-.topbar {
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
   gap: 18px;
-  padding-bottom: 20px;
+  padding: 18px;
 }
 
-.brand {
-  gap: 14px;
+.dock, .panel, .metric, .contextBar {
+  border: 1px solid rgba(125, 211, 252, .22);
+  background: rgba(8, 13, 24, .78);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .04);
+  backdrop-filter: blur(18px);
+  border-radius: 8px;
 }
 
-.brandMark {
+.dock {
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.dockMark, .dockButton {
   width: 48px;
   height: 48px;
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: #1f6b50;
-  color: white;
-  font-weight: 850;
+  font-weight: 900;
 }
 
-h1,
-h2,
-p {
-  margin: 0;
-}
-
-h1 {
-  font-size: 30px;
-  letter-spacing: 0;
-}
-
-h2 {
-  font-size: 18px;
-  letter-spacing: 0;
-}
-
-p,
-span,
-label,
-.smallText {
-  color: #56655a;
-}
-
-.topActions {
-  gap: 10px;
-}
-
-.status {
-  gap: 8px;
-  background: #ffffff;
-  border: 1px solid #d8e0e7;
-  border-radius: 8px;
-  padding: 10px 12px;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: #1f6b50;
-}
-
-.overview,
-.commandGrid,
-.systemsGrid {
-  display: grid;
-  gap: 14px;
-}
-
-.overview {
-  grid-template-columns: repeat(4, minmax(150px, 1fr));
-  margin-bottom: 14px;
-}
-
-.metric,
-.panel,
-.locationBand {
-  background: #ffffff;
-  border: 1px solid #d8e0e7;
-  border-radius: 8px;
-}
-
-.metric {
-  min-height: 108px;
-  padding: 16px;
-  display: grid;
-  align-content: space-between;
-}
-
-.metric strong {
-  font-size: 22px;
-}
-
-.locationBand {
-  display: grid;
-  grid-template-columns: minmax(240px, 1fr) 210px 190px 170px;
-  gap: 14px;
-  align-items: end;
-  margin-bottom: 14px;
-  padding: 16px;
-}
-
-label {
-  display: grid;
-  gap: 7px;
-  font-weight: 700;
-}
-
-select,
-textarea {
-  width: 100%;
-  border: 1px solid #cbd4cc;
-  border-radius: 8px;
-  background: #fbfcf8;
-  color: #172019;
-  font: inherit;
-}
-
-select {
-  min-height: 42px;
-  padding: 0 12px;
-}
-
-textarea {
-  min-height: 136px;
-  resize: vertical;
-  padding: 14px;
-  line-height: 1.5;
+.dockMark {
+  color: #031315;
+  background: #14b8a6;
+  box-shadow: 0 0 26px rgba(20, 184, 166, .5);
 }
 
 button {
   min-height: 40px;
   border: 0;
   border-radius: 8px;
-  color: white;
-  background: #1f6b50;
+  padding: 0 14px;
+  background: #14b8a6;
+  color: #031315;
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.dockButton, .promptButton {
+  background: rgba(15, 23, 42, .92);
+  color: #dbeafe;
+  border: 1px solid rgba(148, 163, 184, .25);
+}
+
+.dockButton.active, .promptButton:hover, button:hover {
+  background: #22d3ee;
+  color: #031315;
+}
+
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.workspace { display: grid; gap: 14px; min-width: 0; }
+.topbar, .topActions, .panelHeader, .quickPrompts, .controlRow, .pipeline, .stackList {
+  display: flex;
+  align-items: center;
+}
+
+.topbar { justify-content: space-between; gap: 16px; }
+.topActions { gap: 10px; }
+.eyebrow { color: #67e8f9; font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(28px, 4vw, 54px); letter-spacing: 0; }
+h2 { font-size: 18px; letter-spacing: 0; }
+p, span, label { color: #aeb8c6; }
+
+.status {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 750;
-  padding: 0 14px;
-}
-
-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.ghostButton,
-.tab,
-.promptButton {
-  color: #1f372b;
-  background: #ffffff;
-  border: 1px solid #d8e0e7;
-}
-
-.tabs {
   gap: 8px;
-  margin: 4px 0 14px;
-  overflow-x: auto;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(148, 163, 184, .25);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, .82);
 }
+.dot { width: 9px; height: 9px; border-radius: 999px; background: #22c55e; box-shadow: 0 0 16px rgba(34, 197, 94, .9); }
 
-.tab.active {
-  background: #1f6b50;
-  color: white;
-  border-color: #1f6b50;
-}
-
-.view {
-  display: none;
-}
-
-.view.active {
-  display: block;
-}
-
-.commandGrid {
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-}
-
-.systemsGrid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.workspace {
+.osGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  grid-template-columns: repeat(5, minmax(130px, 1fr));
+  gap: 12px;
+}
+.metric { min-height: 98px; padding: 14px; display: grid; align-content: space-between; }
+.metric strong { color: #f8fafc; font-size: 23px; }
+
+.contextBar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+label { display: grid; gap: 7px; font-weight: 800; }
+select, textarea {
+  width: 100%;
+  border: 1px solid rgba(125, 211, 252, .28);
+  border-radius: 8px;
+  background: #08111f;
+  color: #e8edf4;
+  font: inherit;
+}
+select { min-height: 42px; padding: 0 12px; }
+textarea { min-height: 130px; padding: 13px; resize: vertical; line-height: 1.5; }
+
+.view { display: none; }
+.view.active { display: block; }
+.commandLayout, .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, .75fr);
   gap: 14px;
 }
-
-.panel {
-  padding: 16px;
-}
-
-.wide {
-  grid-column: span 1;
-}
-
-.panelHeader {
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
+.panel { padding: 16px; min-width: 0; }
+.panelHeader { justify-content: space-between; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
 .pill {
-  border: 1px solid #c9d4cb;
+  border: 1px solid rgba(45, 212, 191, .4);
+  color: #5eead4;
+  background: rgba(20, 184, 166, .08);
   border-radius: 999px;
   padding: 5px 9px;
-  color: #1f6b50;
-  background: #f4f7f1;
   white-space: nowrap;
 }
 
-.riskGrid {
+.systemMap, .agentGrid, .monitorGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  margin-bottom: 12px;
 }
-
-.riskCard,
-.advisoryList > div,
-.capability,
-.dropZone,
-.timelineItem,
-.workflow > div,
-.stackList span,
-.knowledgeStats > div {
-  border: 1px solid #dce4eb;
+.miniCard, .terminal, .dropZone, .codePanel pre, .board, .radar, .waveform, .monitorGrid div {
+  border: 1px solid rgba(148, 163, 184, .22);
   border-radius: 8px;
-  background: #f9fbfc;
+  background: rgba(2, 6, 23, .62);
 }
+.miniCard { min-height: 104px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.miniCard strong { color: #f8fafc; }
+.miniCard span { line-height: 1.45; }
 
-.riskCard {
-  padding: 12px;
-  display: grid;
-  gap: 8px;
+.assistantPanel { display: grid; align-content: start; }
+.quickPrompts { gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.promptButton { min-height: 34px; font-size: 13px; }
+.terminal {
+  min-height: 230px;
+  padding: 14px;
+  white-space: pre-wrap;
+  color: #dbeafe;
+  line-height: 1.55;
+  font-family: "Cascadia Code", Consolas, monospace;
 }
+.terminal.compact { min-height: 180px; margin-top: 12px; }
 
-.riskCard strong {
-  font-size: 21px;
-}
-
-.bar {
-  height: 8px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: #e5ebe4;
-}
-
-.bar i {
-  display: block;
-  height: 100%;
-  width: 40%;
-  background: #1f6b50;
-}
-
-.bar i[data-level="high"] {
-  background: #a33d31;
-}
-
-.bar i[data-level="medium"] {
-  background: #b9822c;
-}
-
-.bar i[data-level="empty"] {
-  background: transparent;
-}
-
-.advisoryList {
-  display: grid;
-  gap: 10px;
-}
-
-.advisoryList > div,
-.capability,
-.dropZone,
-.timelineItem,
-.workflow > div,
-.stackList span {
-  padding: 12px;
-  color: #314036;
-}
-
-.mapCanvas {
-  position: relative;
-  height: 280px;
-  border: 1px solid #d8e0e7;
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(31, 107, 80, 0.08), rgba(71, 103, 132, 0.10)),
-    #f7fafc;
-  overflow: hidden;
-}
-
-.mapCanvas::before {
-  content: "";
-  position: absolute;
-  inset: 34px 54px 30px 42px;
-  border-radius: 42% 58% 52% 48%;
-  border: 2px dashed #9aaebe;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.mapPoint {
-  position: absolute;
-  min-height: 30px;
-  padding: 0 9px;
-  font-size: 12px;
-  background: #ffffff;
-  color: #1f372b;
-  border: 1px solid #c9d4cb;
-  box-shadow: 0 2px 8px rgba(22, 32, 25, 0.08);
-}
-
-.mapPoint.active {
-  background: #1f6b50;
-  color: white;
-}
-
-.west {
-  left: 24px;
-  top: 88px;
-}
-
-.central {
-  left: 43%;
-  top: 128px;
-}
-
-.east {
-  right: 22px;
-  top: 150px;
-}
-
-.south {
-  left: 34%;
-  bottom: 30px;
-}
-
-.north {
-  left: 45%;
-  top: 42px;
-}
-
-.smallText {
-  margin-top: 10px;
-  font-size: 13px;
-}
-
-.timeline {
-  display: grid;
-  gap: 10px;
-}
-
-.timelineItem {
-  display: grid;
-  grid-template-columns: 34px 1fr;
+.stackList { gap: 8px; flex-wrap: wrap; align-items: flex-start; }
+.stackList span, .pipeline span {
+  display: inline-flex;
+  min-height: 34px;
   align-items: center;
-  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid rgba(125, 211, 252, .24);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, .8);
+  color: #dbeafe;
+}
+.pipeline { gap: 8px; flex-wrap: wrap; align-items: center; }
+.pipeline span::after { content: ""; }
+
+.waveform {
+  height: 180px;
+  margin: 14px 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(34, 211, 238, .2) 0 4px, transparent 4px 13px),
+    linear-gradient(180deg, transparent 48%, rgba(20, 184, 166, .8) 49%, transparent 52%);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.controlRow { gap: 8px; margin-bottom: 12px; }
+
+.board {
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(125, 211, 252, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, .07) 1px, transparent 1px),
+    rgba(2, 6, 23, .72);
+  background-size: 28px 28px;
+}
+.formula, .note, .shape { position: absolute; }
+.formula { left: 28px; top: 34px; font-size: 25px; color: #f8fafc; }
+.note { right: 28px; bottom: 32px; color: #5eead4; }
+.shape.circle { width: 105px; height: 105px; right: 70px; top: 78px; border-radius: 999px; border: 2px solid #22d3ee; }
+.shape.box { width: 150px; height: 84px; left: 64px; bottom: 84px; border: 2px dashed #14b8a6; }
+
+.codePanel pre {
+  min-height: 360px;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  color: #bae6fd;
 }
 
-.timelineItem.empty {
-  opacity: 0.78;
-}
-
-.timelineItem strong,
-.workflow strong {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
+.dropZone {
+  min-height: 170px;
   display: grid;
   place-items: center;
-  background: #1f6b50;
-  color: white;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 14px;
+  color: #dbeafe;
 }
+code { color: #67e8f9; }
 
-.taskList {
-  margin: 0;
-  padding-left: 20px;
-  line-height: 1.55;
-  color: #314036;
-}
-
-.chat .panelHeader {
-  align-items: flex-start;
-}
-
-.quickPrompts {
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
   gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 10px;
 }
-
-.promptButton {
-  min-height: 34px;
-  font-size: 13px;
-}
-
-.answer {
-  min-height: 240px;
-  margin-top: 12px;
-  padding: 16px;
+.heatmap span {
+  aspect-ratio: 1;
   border-radius: 8px;
-  background: #f7f8f3;
-  border: 1px solid #dde3d8;
-  white-space: pre-wrap;
-  line-height: 1.55;
+  background: #14b8a6;
+  box-shadow: 0 0 18px rgba(20, 184, 166, .28);
 }
 
-.knowledgeStats {
+.radar {
+  min-height: 360px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 14px 0;
+  place-items: center;
+  position: relative;
 }
+.radar::before {
+  content: "";
+  width: 230px;
+  height: 230px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, .45);
+  box-shadow: inset 0 0 50px rgba(20, 184, 166, .14);
+}
+.radar span { position: absolute; color: #dbeafe; }
+.radar span:nth-child(1) { top: 48px; }
+.radar span:nth-child(2) { right: 46px; }
+.radar span:nth-child(3) { bottom: 48px; }
+.radar span:nth-child(4) { left: 46px; }
 
-.knowledgeStats > div {
+.monitorGrid div {
   padding: 12px;
+  min-height: 92px;
   display: grid;
-  gap: 4px;
+  gap: 8px;
+}
+.monitorGrid strong { font-size: 22px; color: #f8fafc; }
+.monitorGrid i { display: block; height: 8px; border-radius: 999px; background: #22d3ee; }
+
+@keyframes pulse {
+  0%, 100% { filter: brightness(.85); transform: scaleY(.96); }
+  50% { filter: brightness(1.25); transform: scaleY(1.02); }
 }
 
-.knowledgeStats strong {
-  font-size: 22px;
+@media (max-width: 1100px) {
+  .osGrid, .systemMap, .agentGrid, .monitorGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commandLayout, .split { grid-template-columns: 1fr; }
 }
 
-.workflow,
-.stackList,
-.systems {
-  display: grid;
-  gap: 10px;
-}
-
-.workflow {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.workflow > div {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-
-.capability.muted {
-  opacity: 0.68;
-}
-
-@media (max-width: 980px) {
-  main {
-    padding: 18px;
-  }
-
-  .topbar,
-  .locationBand {
-    grid-template-columns: 1fr;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .overview,
-  .riskGrid,
-  .workflow,
-  .systemsGrid,
-  .commandGrid,
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .overview,
-  .knowledgeStats {
-    grid-template-columns: 1fr;
-  }
-
-  .topActions {
-    align-items: stretch;
-    flex-direction: column;
-  }
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; padding: 12px; }
+  .dock { position: static; height: auto; grid-template-columns: repeat(9, 1fr); }
+  .dockMark, .dockButton { width: 100%; }
+  .topbar { display: grid; }
+  .contextBar, .osGrid, .systemMap, .agentGrid, .monitorGrid { grid-template-columns: 1fr; }
 }

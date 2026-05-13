@@ -1,23 +1,13 @@
-# Local Models
+# EduGPT Local Models
 
-Store model artifacts here for offline use.
+Place local model artifacts here. This directory is mounted read-only by the API and mounted as Ollama storage by the `ollama` service.
 
 Recommended layout:
 
-```text
-models/
-  ollama/
-  gguf/
-  embeddings/
-  speech/
-    whisper/
-    piper/
-    vosk/
-  vision/
-    onnx/
-    tensorrt/
-    torchscript/
-    tflite/
-```
+- `models/ollama` for Ollama model blobs and manifests
+- `models/gguf` for llama.cpp GGUF models
+- `models/onnx` for ONNX speech and vision models
+- `models/tensorrt` for TensorRT engines
+- `models/edgetpu` for Edge TPU compiled models
 
-The default Docker stack mounts `models/ollama` into the Ollama container.
+Cloud model APIs are not required. Copy this folder into an offline bundle to move EduGPT into an air-gapped environment.

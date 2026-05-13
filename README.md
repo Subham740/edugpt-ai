@@ -1,6 +1,8 @@
-# AgriSense AI
+# EduGPT
 
-AgriSense AI is an offline-first agricultural intelligence platform for localhost, private servers, intranets, labs, and edge devices. The default stack runs locally and keeps cloud access optional.
+EduGPT is an offline-first, local-AI-first education operating system for classrooms, research labs, private intranets, edge devices, and air-gapped environments. It is designed to keep critical AI tutoring, RAG, document intelligence, agents, speech, vision, and classroom workflows running locally after installation.
+
+Cloud services are optional enhancements only. EduGPT does not require OpenAI, Claude, Gemini, or any external inference API.
 
 ## Start Locally
 
@@ -13,6 +15,7 @@ Open:
 
 - Web console: http://localhost:3000
 - Local API: http://localhost:8080/api/health
+- API docs: http://localhost:8080/docs
 - Ollama: http://localhost:11434
 
 For NVIDIA CUDA acceleration:
@@ -21,84 +24,65 @@ For NVIDIA CUDA acceleration:
 docker-compose -f docker-compose.yml -f docker-compose.cuda.yml up --build
 ```
 
-## Offline-First Guarantees
+## What Runs Offline
 
-- No OpenAI API dependency.
-- Local LLM serving through Ollama.
-- SQLite fallback is available even when Postgres, MongoDB, or ChromaDB are not ready.
-- ChromaDB telemetry is disabled.
-- External sync is disabled by default with `ENABLE_EXTERNAL_SYNC=false`.
-- Documents, maps, imagery, caches, and model files live under local folders.
-- The chat endpoint degrades gracefully if Ollama is not running or a model has not been installed.
+- AI Tutor, Assignment Assistant, Research Assistant, Coding Mentor, Quiz Generator
+- Offline RAG over local PDF, DOCX, PPTX, TXT, Markdown, HTML, and CSV files
+- Local LLM inference through Ollama, with optional vLLM, llama.cpp, TensorRT-LLM, ONNX Runtime, and LocalAI slots
+- SQLite fallback plus PostgreSQL, MongoDB, ChromaDB, FAISS-ready vector architecture, and DuckDB analytics guidance
+- Offline speech pipeline slots for Whisper.cpp, Faster-Whisper, Vosk, Piper TTS, and Coqui TTS
+- Offline vision pipeline slots for OpenCV, Tesseract OCR, YOLOv8, ONNX Runtime, and MediaPipe
+- Local agents for tutoring, research, coding, lectures, and vision workflows
+- Zero telemetry defaults, offline authentication/RBAC-ready structure, local audit logging, and air-gap deployment docs
 
-## Supported Local AI
+## Core API
 
-LLMs:
+- `GET /api/health` checks offline services and capability flags.
+- `POST /api/chat` asks the local EduGPT tutor with optional RAG.
+- `POST /api/ingest` indexes local documents.
+- `GET /api/models` lists local model runtime state and supported model catalog.
+- `GET /api/agents` lists local autonomous education agents.
+- `POST /api/agents/plan` creates a local-only workflow plan.
+- `GET /api/speech/status`, `/api/vision/status`, `/api/edge/status`, `/api/security/status` expose offline subsystem readiness.
+- `GET /api/os/overview` and the EduGPT OS endpoints expose agents, exams, digital twins, classroom dashboards, workflows, research, LMS, coding, monitoring, and multilingual readiness.
 
-- Llama 3
-- Mistral
-- Gemma
-- Phi
-- DeepSeek
-- Quantized GGUF models through local runtimes
+## Local Models
 
-Speech:
+Primary runtime: Ollama.
 
-- Whisper.cpp
-- Piper TTS
-- Vosk
+Recommended starter models:
 
-Computer vision:
+- `llama3.1:8b-instruct-q4_K_M`
+- `mistral:7b-instruct`
+- `gemma2:2b-instruct`
+- `phi3:mini`
+- `qwen2.5:7b-instruct`
+- `deepseek-r1:7b`
+- `tinyllama:1.1b-chat`
+- `nomic-embed-text`
 
-- ONNX Runtime
-- TensorRT
-- TorchScript
-- TinyML and Edge TPU model slots
+Install models on a connected machine, then copy `models/ollama` into the offline bundle:
 
-## Local Databases
-
-The compose stack includes:
-
-- PostgreSQL
-- MongoDB
-- ChromaDB
-- SQLite fallback
-- Local document storage
-- Local cache directories
-
-## Knowledge Base
-
-Place offline agriculture materials in `data/knowledge_base` or upload UTF-8 text files through `POST /api/ingest`.
-
-Recommended content:
-
-- Crop manuals
-- Soil guides
-- Disease treatment guides
-- Government schemes
-- Research papers
-- Local extension-office notes
-- Farm SOPs
+```powershell
+.\scripts\install-local-models.ps1
+```
 
 ## Offline Bundle
 
-Use `scripts/prepare-offline-bundle.ps1` on an internet-connected machine to collect Docker images, local data, and model files. Move `offline-bundle` to the air-gapped machine, load images, then run `docker-compose up --build`.
+Use this on an internet-connected staging machine:
 
-See `infrastructure/offline/OFFLINE_BUNDLE.md`.
-
-## Internet Optional Mode
-
-Keep the default for fully offline operation:
-
-```env
-ENABLE_EXTERNAL_SYNC=false
+```powershell
+.\scripts\prepare-offline-bundle.ps1
 ```
 
-When internet exists, future sync workers can be enabled for:
+Move the generated `offline-bundle` folder to the air-gapped machine, load the Docker images, copy model files, and run:
 
-- Weather
-- Mandi prices
-- Government updates
-- Satellite imagery
+```powershell
+docker-compose up --build
+```
 
-Those workers should always read from and write to local cache first, so the platform continues working when connectivity disappears.
+See [Offline Usage Guide](docs/OFFLINE_USAGE.md) and [Deployment Guide](docs/DEPLOYMENT.md).
+
+## Architecture
+
+See [System Architecture](docs/ARCHITECTURE.md), [Next-Generation Upgrade](docs/NEXT_GEN_UPGRADE.md), [API Documentation](docs/API.md), [Database Schema](docs/DATABASE_SCHEMA.md), [Security](docs/SECURITY.md), and [Edge Deployment](docs/EDGE_DEPLOYMENT.md).

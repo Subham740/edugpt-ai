@@ -4,257 +4,137 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Cache-Control" content="no-store" />
-    <title>AgriSense AI</title>
-    <link rel="stylesheet" href="/styles.css?v=verified-1" />
+    <title>EduGPT OS</title>
+    <link rel="stylesheet" href="/styles.css?v=edugpt-os-2" />
   </head>
   <body>
-    <main>
-      <section class="topbar">
-        <div class="brand">
-          <div class="brandMark">UP</div>
+    <canvas id="neuralBg" aria-hidden="true"></canvas>
+    <main class="shell">
+      <aside class="dock" aria-label="EduGPT OS dock">
+        <div class="dockMark">E</div>
+        <button class="dockButton active" data-view="command" title="Command">⌂</button>
+        <button class="dockButton" data-view="agents" title="Agents">A</button>
+        <button class="dockButton" data-view="voice" title="Voice">V</button>
+        <button class="dockButton" data-view="whiteboard" title="Whiteboard">W</button>
+        <button class="dockButton" data-view="coding" title="Coding Lab">C</button>
+        <button class="dockButton" data-view="rag" title="RAG">R</button>
+        <button class="dockButton" data-view="exams" title="Exams">X</button>
+        <button class="dockButton" data-view="students" title="Students">S</button>
+        <button class="dockButton" data-view="monitor" title="Monitor">M</button>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
           <div>
-            <h1>AgriSense AI</h1>
-          <p>Offline agriculture operating system using verified local datasets</p>
+            <p class="eyebrow">LOCAL AI UNIVERSITY OPERATING SYSTEM</p>
+            <h1>EduGPT OS</h1>
+            <p>Jarvis-style offline tutor, research lab, classroom cockpit, and autonomous agent platform.</p>
           </div>
-        </div>
-        <div class="topActions">
-          <div class="status">
-            <span class="dot"></span>
-            <span id="mode">Checking local mode</span>
+          <div class="topActions">
+            <div class="status"><span class="dot"></span><span id="mode">Checking</span></div>
+            <button id="refreshButton">Refresh</button>
           </div>
-          <button class="ghostButton" id="refreshButton">Refresh</button>
-        </div>
-      </section>
+        </header>
 
-      <section class="overview">
-        <div class="metric">
-          <span>Dataset status</span>
-          <strong id="coreStatus">checking</strong>
-        </div>
-        <div class="metric">
-          <span>Local services</span>
-          <strong id="serviceCount">0/4</strong>
-        </div>
-        <div class="metric">
-          <span>Inference</span>
-          <strong id="inference">checking</strong>
-        </div>
-        <div class="metric">
-          <span>Privacy</span>
-          <strong>Local only</strong>
-        </div>
-      </section>
+        <section class="osGrid">
+          <div class="metric"><span>Offline Core</span><strong id="coreStatus">checking</strong></div>
+          <div class="metric"><span>Agents</span><strong id="agentCount">0</strong></div>
+          <div class="metric"><span>Knowledge</span><strong id="docCount">Local</strong></div>
+          <div class="metric"><span>Inference</span><strong id="inference">checking</strong></div>
+          <div class="metric"><span>Online Sync</span><strong id="onlineMode">Optional</strong></div>
+        </section>
 
-      <section class="locationBand">
-        <div>
-          <h2>Farm Context</h2>
-          <p>District and crop are selected here, but advisories appear only after real local data is loaded.</p>
-        </div>
-        <label>
-          District
-          <select id="district">
-            <option>Lucknow</option>
-            <option>Kanpur Nagar</option>
-            <option>Varanasi</option>
-            <option>Prayagraj</option>
-            <option>Gorakhpur</option>
-            <option>Meerut</option>
-            <option>Bareilly</option>
-            <option>Agra</option>
-            <option>Jhansi</option>
-            <option>Ayodhya</option>
-          </select>
-        </label>
-        <label>
-          Crop
-          <select id="crop">
-            <option>Wheat</option>
-            <option>Rice</option>
-            <option>Sugarcane</option>
-            <option>Potato</option>
-            <option>Mustard</option>
-            <option>Pulses</option>
-            <option>Mango</option>
-            <option>Tomato</option>
-          </select>
-        </label>
-        <label>
-          Season
-          <select id="season">
-            <option>Rabi</option>
-            <option>Kharif</option>
-            <option>Zaid</option>
-            <option>Orchard</option>
-          </select>
-        </label>
-      </section>
+        <section class="contextBar">
+          <label>Subject<select id="subject"><option>Mathematics</option><option>Science</option><option>Programming</option><option>Engineering</option><option>Medicine</option><option>Law</option><option>Research Methods</option></select></label>
+          <label>Level<select id="level"><option>Middle school</option><option>High school</option><option>Undergraduate</option><option>Graduate</option><option>Research lab</option></select></label>
+          <label>Mode<select id="learningMode"><option>Tutor</option><option>Research</option><option>Exam prep</option><option>Coding mentor</option><option>Classroom assistant</option></select></label>
+          <label>Language<select id="language"><option>English</option><option>Hindi</option><option>Bengali</option><option>Tamil</option><option>Marathi</option><option>Urdu</option></select></label>
+        </section>
 
-      <nav class="tabs" aria-label="AgriSense views">
-        <button class="tab active" data-view="command">Command</button>
-        <button class="tab" data-view="assistant">Assistant</button>
-        <button class="tab" data-view="field">Field AI</button>
-        <button class="tab" data-view="systems">Systems</button>
-      </nav>
-
-      <section class="view active" id="command">
-        <div class="commandGrid">
-          <div class="panel wide">
-            <div class="panelHeader">
-              <div>
-                <h2>UP Farm Intelligence</h2>
-                <p id="contextLine">Local advisory loading</p>
+        <section class="view active" id="command">
+          <div class="commandLayout">
+            <div class="panel heroPanel">
+              <div class="panelHeader">
+                <div><h2>Command Center</h2><p id="contextLine">Loading local OS context</p></div>
+                <span class="pill">Air-gap safe</span>
               </div>
-              <span class="pill">No fake data</span>
+              <div class="systemMap" id="systemMap"></div>
             </div>
-            <div class="riskGrid">
-              <div class="riskCard">
-                <span>Disease risk</span>
-                <strong id="diseaseRisk">No data</strong>
-                <div class="bar"><i id="diseaseBar"></i></div>
+            <div class="panel assistantPanel">
+              <div class="panelHeader"><div><h2>Floating Assistant</h2><p>Local tutor with RAG and agent routing.</p></div><button id="sendButton">Send</button></div>
+              <textarea id="message"></textarea>
+              <div class="quickPrompts">
+                <button class="promptButton" data-prompt="Create a personalized lesson plan with a quiz.">Lesson</button>
+                <button class="promptButton" data-prompt="Build a research summary with citations.">Research</button>
+                <button class="promptButton" data-prompt="Generate an adaptive exam and grading rubric.">Exam</button>
+                <button class="promptButton" data-prompt="Review and debug code step by step.">Code</button>
               </div>
-              <div class="riskCard">
-                <span>Water priority</span>
-                <strong id="waterRisk">No data</strong>
-                <div class="bar"><i id="waterBar"></i></div>
-              </div>
-              <div class="riskCard">
-                <span>Market action</span>
-                <strong id="marketRisk">No data</strong>
-                <div class="bar"><i id="marketBar"></i></div>
-              </div>
-            </div>
-            <div class="advisoryList">
-              <div id="weatherCard"></div>
-              <div id="soilCard"></div>
-              <div id="mandiCard"></div>
-              <div id="schemeCard"></div>
+              <div class="terminal" id="answer">EduGPT is ready for local-first tutoring.</div>
             </div>
           </div>
+        </section>
 
-          <div class="panel mapPanel">
-            <div class="panelHeader">
-              <h2>Local UP Map</h2>
-              <span class="pill">Data not loaded</span>
-            </div>
-            <div class="mapCanvas" aria-label="Offline Uttar Pradesh map preview">
-              <button class="mapPoint west">Meerut</button>
-              <button class="mapPoint central active">Lucknow</button>
-              <button class="mapPoint east">Varanasi</button>
-              <button class="mapPoint south">Jhansi</button>
-              <button class="mapPoint north">Bareilly</button>
-            </div>
-            <p class="smallText">Map layer placeholder. Add local Leaflet tiles, village boundaries, drone imagery, and field plots to show real map data.</p>
-          </div>
-
+        <section class="view" id="agents">
           <div class="panel">
-            <h2>Crop Calendar</h2>
-            <div class="timeline" id="calendar"></div>
+            <div class="panelHeader"><div><h2>Agent Control Room</h2><p>Offline task routing, memory, logs, and multi-agent workflows.</p></div><button id="planButton">Execute Plan</button></div>
+            <div class="agentGrid" id="agentCards"></div>
+            <div class="terminal compact" id="agentOutput">Choose a goal and run the local education orchestrator.</div>
           </div>
+        </section>
 
-          <div class="panel">
-            <h2>Autonomous Agent Plan</h2>
-            <ol class="taskList" id="agentPlan"></ol>
+        <section class="view" id="voice">
+          <div class="split">
+            <div class="panel"><h2>Offline Voice Assistant</h2><div class="waveform" id="waveform"></div><div class="controlRow"><button>Mic</button><button>Wake Word</button><button>Narrate</button></div><div class="stackList" id="voiceList"></div></div>
+            <div class="panel"><h2>Speech Pipeline</h2><div class="pipeline"><span>Hey EduGPT</span><span>Vosk/Whisper</span><span>Local LLM</span><span>Piper TTS</span></div></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="view" id="assistant">
-        <div class="workspace">
-          <div class="panel chat">
-            <div class="panelHeader">
-              <div>
-                <h2>Offline AI Assistant</h2>
-                <p>RAG-ready local farm advisor for crop, soil, disease, mandi, and schemes.</p>
-              </div>
-              <button id="sendButton" aria-label="Send message">Send</button>
-            </div>
-            <textarea id="message">Give me a Uttar Pradesh farm advisory for my selected district and crop.</textarea>
-            <div class="quickPrompts">
-              <button class="promptButton" data-prompt="Create a 7 day field action plan.">7 day plan</button>
-              <button class="promptButton" data-prompt="Diagnose likely disease risks and field checks.">Disease check</button>
-              <button class="promptButton" data-prompt="Explain irrigation and fertilizer decisions.">Input plan</button>
-            </div>
-            <div class="answer" id="answer">Ask about crops, soil, disease diagnosis, schemes, maps, or field plans.</div>
+        <section class="view" id="whiteboard">
+          <div class="split">
+            <div class="panel"><h2>AI Whiteboard</h2><div class="board"><span class="formula">∫ x² dx = x³/3 + C</span><span class="shape circle"></span><span class="shape box"></span><span class="note">Concept map → notes → quiz</span></div></div>
+            <div class="panel"><h2>Recognition Stack</h2><div class="stackList" id="whiteboardList"></div></div>
           </div>
+        </section>
 
-          <div class="panel">
-            <h2>Knowledge Base</h2>
-            <div class="knowledgeStats">
-              <div><strong>0</strong><span>Verified files</span></div>
-              <div><strong>PDF</strong><span>Not loaded</span></div>
-              <div><strong>RAG</strong><span>Waiting</span></div>
-            </div>
-            <div class="dropZone">Drop crop manuals, soil guides, research papers, or scheme PDFs into local storage.</div>
-          </div>
-        </div>
-      </section>
+        <section class="view" id="coding">
+          <div class="split">
+            <div class="panel codePanel"><div class="panelHeader"><h2>Offline Coding Lab</h2><span class="pill">Sandbox</span></div><pre><code>def explain(topic):
+    return f"Teach {topic} with tests"
 
-      <section class="view" id="field">
-        <div class="commandGrid">
-          <div class="panel wide">
-            <div class="panelHeader">
-              <div>
-                <h2>Offline Disease Detection Workflow</h2>
-                <p>For webcam, phone images, and drone scouting without internet.</p>
-              </div>
-              <span class="pill">Vision local</span>
-            </div>
-            <div class="workflow">
-              <div><strong>1</strong><span>Capture leaf, stem, fruit, and field photos.</span></div>
-              <div><strong>2</strong><span>Run ONNX or TensorRT disease model locally.</span></div>
-              <div><strong>3</strong><span>Compare with offline manuals and treatment guides.</span></div>
-              <div><strong>4</strong><span>Generate spray, isolation, irrigation, and follow-up plan.</span></div>
-            </div>
+print(explain("recursion"))</code></pre></div>
+            <div class="panel"><h2>Compilers & Review</h2><div class="stackList" id="codingList"></div></div>
           </div>
+        </section>
 
-          <div class="panel">
-            <h2>Speech AI</h2>
-            <div class="stackList">
-              <span>Whisper.cpp STT</span>
-              <span>Vosk multilingual STT</span>
-              <span>Piper local TTS</span>
-              <span>Hindi and English ready</span>
-            </div>
+        <section class="view" id="rag">
+          <div class="split">
+            <div class="panel"><h2>Advanced RAG Workspace</h2><div class="dropZone">Drag documents here in the full app, or use <code>POST /api/ingest</code>.</div><div class="pipeline" id="ragPipeline"></div></div>
+            <div class="panel"><h2>Chunk Inspector</h2><div class="terminal compact" id="ragDetails"></div></div>
           </div>
+        </section>
 
-          <div class="panel">
-            <h2>Edge Deployment</h2>
-            <div class="stackList">
-              <span>Raspberry Pi low memory mode</span>
-              <span>NVIDIA Jetson acceleration</span>
-              <span>Edge TPU TinyML slots</span>
-              <span>Offline intranet server</span>
-            </div>
+        <section class="view" id="exams">
+          <div class="split">
+            <div class="panel"><h2>AI Examination System</h2><div class="heatmap" id="examHeatmap"></div></div>
+            <div class="panel"><h2>Assessment Features</h2><div class="stackList" id="examList"></div></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="view" id="systems">
-        <div class="systemsGrid">
-          <div class="panel systems">
-            <h2>Local AI Runtime</h2>
-            <div class="capability" id="ollamaCapability">Ollama: Llama 3, Mistral, Gemma, Phi, DeepSeek</div>
-            <div class="capability">Embeddings: nomic, BGE, local vector search</div>
-            <div class="capability">Optimization: GGUF, ONNX, TensorRT, TorchScript</div>
-            <div class="capability">Inference: CPU, CUDA, Apple Silicon, Jetson</div>
+        <section class="view" id="students">
+          <div class="split">
+            <div class="panel"><h2>Student Digital Twin</h2><div class="radar"><span>Mastery</span><span>Retention</span><span>Weak Topics</span><span>Roadmap</span></div></div>
+            <div class="panel"><h2>Classroom + LMS</h2><div class="stackList" id="studentList"></div></div>
           </div>
-          <div class="panel systems">
-            <h2>Local Data Layer</h2>
-            <div class="capability">SQLite fallback active</div>
-            <div class="capability">PostgreSQL and MongoDB ready</div>
-            <div class="capability">ChromaDB and FAISS vector slots</div>
-            <div class="capability">Encrypted local document storage planned</div>
+        </section>
+
+        <section class="view" id="monitor">
+          <div class="split">
+            <div class="panel"><h2>GPU + System Monitor</h2><div class="monitorGrid" id="monitorGrid"></div></div>
+            <div class="panel"><h2>Workflow Builder</h2><div class="pipeline" id="workflowBuilder"></div><h2>Research Notebook</h2><div class="stackList" id="researchList"></div></div>
           </div>
-          <div class="panel systems">
-            <h2>Offline Operations</h2>
-            <div class="capability">No telemetry</div>
-            <div class="capability">Air-gapped bundle scripts</div>
-            <div class="capability">Local maps and imagery folders</div>
-            <div class="capability">Internet sync optional only</div>
-          </div>
-        </div>
+        </section>
       </section>
     </main>
-    <script src="/app.js?v=verified-1"></script>
+    <script src="/app.js?v=edugpt-os-2"></script>
   </body>
 </html>

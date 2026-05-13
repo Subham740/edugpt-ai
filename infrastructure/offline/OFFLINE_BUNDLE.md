@@ -1,6 +1,6 @@
 # Offline Installation Bundle
 
-Prepare this bundle on an internet-connected machine, then move it to the offline farm, lab, or private server.
+Prepare this bundle on an internet-connected machine, then move it to the offline school, lab, edge device, or private server.
 
 Required bundle contents:
 
@@ -11,13 +11,13 @@ Required bundle contents:
 - Whisper.cpp, Piper, and Vosk model files under `models/speech`
 - Local knowledge files under `data/knowledge_base`
 - Offline map tiles under `data/maps/tiles`
-- Local drone and satellite imagery under `data/imagery`
+- Local whiteboard, OCR, classroom, and research imagery under `data/vision`
 - Python and npm dependency mirrors if rebuilding images inside an air-gapped environment
 
 Offline startup:
 
 ```powershell
-docker load -i offline-bundle/images/agrisense-images.tar
+docker load -i offline-bundle/images/edugpt-images.tar
 docker-compose up --build
 ```
 
